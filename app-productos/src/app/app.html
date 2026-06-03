@@ -1,0 +1,19 @@
+<div style="padding: 30px; font-family: Arial, sans-serif; background-color: #f4f7f6; min-height: 100vh;">
+  <h1 style="color: #333; text-align: center; margin-bottom: 30px;">Catálogo de Productos</h1>
+
+  <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+    @for (item of misProductos; track item.id) {
+      <div style="background: white; border: 1px solid #e0e0e0; padding: 20px; border-radius: 12px; width: 250px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+        <h3 style="margin-top: 0; color: #2c3e50;">{{ item.nombre }}</h3>
+        <p style="color: #7f8c8d; font-size: 14px; margin-bottom: 5px;"><strong>Categoría:</strong> {{ item.categoria }}</p>
+        <p style="color: #7f8c8d; font-size: 14px;"><strong>Stock disponible:</strong> {{ item.stock }} u.</p>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+          <strong style="color: #27ae60; font-size: 18px;">${{ item.precio }}</strong>
+          <span style="font-size: 11px; color: #bdc3c7;">ID: {{ item.id }}</span>
+        </div>
+      </div>
+    } @empty {
+      <p style="color: #7f8c8d; font-style: italic;">Cargando datos del servidor local...</p>
+    }
+  </div>
+</div>
